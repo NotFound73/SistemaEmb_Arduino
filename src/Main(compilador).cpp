@@ -1,9 +1,15 @@
 #include <Arduino.h>
+#include "LED1.h"
+
+LED LED13(13);
 
 void setup(){
-    pinMode (13, OUTPUT);
+    LED13.set_pin();
 }
 
 void loop(){
-    digitalWrite(13, LOW);
+    LED13.on();
+    delay(1000);
+    LED13.off();
+    delay(1000);
 }

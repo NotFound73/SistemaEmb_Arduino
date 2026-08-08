@@ -1,14 +1,18 @@
 #include <Arduino.h>
+#include "LED1.h"
 
-//Parpadeo del LED 1 segundo
-void setup(){
-    pinMode (13, OUTPUT);
+LED :: LED(int pin){
+    this -> pin = pin;
 }
 
-void loop(){
-    digitalWrite(13, HIGH);
-    delay(1000);
+void LED :: set_pin(){
+    pinMode (pin, OUTPUT);
+}
 
-    digitalWrite(13, LOW);
-    delay(1000);
+void LED :: on(){
+    digitalWrite (pin, HIGH);
+}
+
+void LED :: off(){
+    digitalWrite (pin, LOW);
 }
